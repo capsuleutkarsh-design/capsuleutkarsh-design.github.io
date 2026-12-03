@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLIP Video Editor — free video editor for editing and VFX</title>
+<meta name="description" content="KLIP is a free, open source video editor for Windows, made for editing and VFX: timeline editing, transitions and effects, animated titles, colour with scopes and node compositing, in a dark Resolve-style workspace.">
+<meta name="author" content="Utkarsh Tripathi">
+<meta name="theme-color" content="#121216">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://capsuleutkarsh-design.github.io/klip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KLIP Video Editor">
+<meta property="og:title" content="KLIP Video Editor — free video editor for editing and VFX">
+<meta property="og:description" content="Timeline editing, transitions, effects, titles, colour and node compositing. Free and open source, for Windows.">
+<meta property="og:url" content="https://capsuleutkarsh-design.github.io/klip/">
+<meta property="og:image" content="https://capsuleutkarsh-design.github.io/klip/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="KLIP Video Editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KLIP Video Editor — free video editor for editing and VFX">
+<meta name="twitter:description" content="Timeline editing, transitions, effects, titles, colour and node compositing. Free and open source, for Windows.">
+<meta name="twitter:image" content="https://capsuleutkarsh-design.github.io/klip/assets/og.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KLIP Video Editor",
+  "description": "A free, open source video editor for Windows, made for editing and VFX.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+  "softwareVersion": "0.2.0",
+  "url": "https://capsuleutkarsh-design.github.io/klip/",
+  "downloadUrl": "https://github.com/capsuleutkarsh-design/klip/releases/latest",
+  "image": "https://capsuleutkarsh-design.github.io/klip/assets/og.png",
+  "screenshot": "https://capsuleutkarsh-design.github.io/klip/assets/screens/editing.webp",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "Utkarsh Tripathi", "url": "https://capsuleutkarsh-design.github.io/"}
+}
+</script>
+<style>
+  /* Colours from the app: KLIP Dark charcoal and the coral accent from the logo. */
+  :root {
+    --bg: #121216; --raised: #1C1C21; --raised2: #26262C; --border: #33333B;
+    --text: #F0F0F3; --body: #CDCDD4; --dim: #92929C;
+    --accent: #E8435F; --on-accent: #FFFFFF; --accent-wash: rgba(232,67,95,.10);
+    --shadow: 0 30px 80px rgba(0,0,0,.55);
+    --font: Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--body); font: 16px/1.6 var(--font);
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  code { font-family: var(--mono); font-size: .86em; color: var(--text); background: var(--raised2);
+         padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  h1, h2, h3 { color: var(--text); letter-spacing: -.01em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
+  nav .brand img { border-radius: 8px; }
+  nav .brand:hover { text-decoration: none; }
+  nav .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14px; }
+  nav .links a { color: var(--dim); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  nav .links a.btn { color: var(--on-accent); }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+         font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text);
+         background: var(--raised); line-height: 1.2; }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.accent:hover { filter: brightness(1.07); }
+  .btn small { font-weight: 500; opacity: .8; }
+  nav .btn { padding: 7px 14px; font-size: 14px; border-radius: 10px; }
+
+  header { padding: 72px 0 64px;
+           background: radial-gradient(900px 480px at 20% 0%, var(--accent-wash), transparent 65%); }
+  .hero { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: center; }
+  .hero h1 { margin: 0 0 18px; display: flex; align-items: center; gap: 16px; font-size: 44px; line-height: 1; }
+  .hero h1 img { width: 76px; height: 76px; border-radius: 16px; }
+  .hero h1 small { display: block; font-size: 18px; font-weight: 500; color: var(--dim); margin-top: 6px; letter-spacing: 0; }
+  .pitch { font-size: clamp(22px, 3vw, 28px); line-height: 1.3; color: var(--text); font-weight: 600; margin: 0 0 14px; }
+  .lead { font-size: 17px; color: var(--dim); margin: 0 0 28px; max-width: 520px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta { margin: 18px 0 0; font-size: 14px; color: var(--dim); }
+  .name { margin: 22px 0 0; font-size: 14px; color: var(--dim); border-left: 2px solid var(--accent); padding-left: 12px; }
+  .stage img { border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+  section { padding: 72px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; }
+  h2 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; line-height: 1.2; }
+  .sub { color: var(--dim); margin: 0 0 32px; max-width: 640px; }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; }
+  figcaption b { color: var(--text); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .shots img { border-radius: 12px; border: 1px solid var(--border); }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .feat { background: var(--raised); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+  .feat h3 { margin: 0 0 12px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .feat h3 span { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+  .feat ul { margin: 0; padding-left: 18px; }
+  .feat li { margin: 0 0 8px; }
+  .feat li b { color: var(--text); font-weight: 600; }
+  .formats { margin-top: 20px; color: var(--dim); font-size: 15px; }
+
+  details { background: var(--raised); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+  summary { cursor: pointer; padding: 16px 20px; color: var(--text); font-weight: 600; list-style: none;
+            display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "–"; }
+  details .a { padding: 0 20px 16px; }
+  details .a p { margin: 0 0 10px; }
+  details .a ul { margin: 0 0 10px; padding-left: 20px; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 36px; font-size: 14px; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer .who { display: flex; align-items: center; gap: 10px; }
+  footer .who img { border-radius: 6px; }
+  footer .links { display: flex; gap: 6px 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    header { padding: 40px 0 44px; }
+    .hero { grid-template-columns: 1fr; gap: 36px; }
+    .hero h1 { font-size: 36px; }
+    section { padding: 52px 0; }
+    .shots, .features { grid-template-columns: 1fr; }
+    nav .links a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/klip-96.png" alt="" width="30" height="30">KLIP Video Editor</a>
+    <div class="links">
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/capsuleutkarsh-design/klip">GitHub</a>
+      <a class="btn accent" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <div id="download">
+      <h1><img src="assets/klip-96.png" alt="" width="76" height="76"><span>KLIP<small>Video Editor</small></span></h1>
+      <p class="pitch">A free video editor for editing and VFX.</p>
+      <p class="lead">Cut on a timeline, drop in transitions and effects, animate titles, grade with scopes and
+        composite with nodes, all in one dark, Resolve-style workspace. Free and open source.</p>
+      <div class="buttons">
+        <a class="btn accent" href="https://github.com/capsuleutkarsh-design/klip/releases/download/v0.2.0/KLIP-Video-Editor-Setup-0.2.0.exe">Windows <small>Setup · 37 MB</small></a>
+        <a class="btn" href="https://github.com/capsuleutkarsh-design/klip/releases/latest">All downloads</a>
+      </div>
+      <p class="meta">0.2.0 beta · Windows 10 or 11, 64-bit · <a href="https://github.com/capsuleutkarsh-design/klip/releases/tag/v0.2.0">What's new</a></p>
+      <p class="name">Based on Olive Video Editor. Free software under the GNU GPL v3, with
+        <a href="https://github.com/capsuleutkarsh-design/klip">the full source on GitHub</a>.</p>
+    </div>
+    <div class="stage">
+      <img src="assets/screens/editing.webp" width="1600" height="840"
+           alt="KLIP's Editing page: source and program viewers above a timeline with clips, a transition and track headers">
+    </div>
+  </div>
+</header>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="eyebrow">Screens</div>
+    <h2>One app, five pages</h2>
+    <p class="sub">Editing, Effects, Color, Audio and Compositing sit along the bottom, like Resolve's page bar. One click
+      (or Alt+Shift+1 to 5) lays out the panels for the job.</p>
+    <div class="shots">
+      <figure>
+        <img src="assets/screens/effects.webp" width="1600" height="840" loading="lazy"
+             alt="The Effects page with the Effects panel listing transitions and effects">
+        <figcaption><b>Effects.</b> Search, then drag an effect onto a clip or a transition onto a cut.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/color.webp" width="1600" height="840" loading="lazy"
+             alt="The Color page with a waveform scope next to the program viewer">
+        <figcaption><b>Color.</b> Scopes beside a big viewer, settings on the right.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/compositing.webp" width="1600" height="840" loading="lazy"
+             alt="The Compositing page with the node editor">
+        <figcaption><b>Compositing.</b> Every clip is a node graph you can open and edit.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/welcome.webp" width="522" height="299" loading="lazy"
+             alt="KLIP's welcome screen">
+        <figcaption><b>Welcome.</b> Free, open source, made by Utkarsh.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top: 0">
+  <div class="wrap">
+    <div class="eyebrow">Features</div>
+    <h2>Everything for a cut, and the VFX after it</h2>
+    <p class="sub">KLIP renders on the GPU in a scene-linear, OpenColorIO pipeline, so glows and grades behave the way
+      they do in compositing apps.</p>
+    <div class="features">
+      <div class="feat">
+        <h3><span></span>Editing</h3>
+        <ul>
+          <li><b>Timeline tools:</b> cut, trim, ripple, roll, slip and slide, with snapping and a zoom slider.</li>
+          <li><b>Clips you can read:</b> names, thumbnails and an <b>fx</b> badge when a clip has effects.</li>
+          <li>V1 / A1 track headers with lock, visibility and mute, multicam, nested sequences and pre-caching for smooth playback.</li>
+          <li><b>Timecode or frames:</b> one click switches every time display.</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <h3><span></span>Transitions and effects</h3>
+        <ul>
+          <li><b>13 transitions:</b> cross dissolve, dip to colour, wipe, slide, iris, clock wipe, zoom, blur dissolve,
+            whip pan, glitch, spin, light leak and luma fade.</li>
+          <li><b>Effects:</b> glow, sharpen, vignette, film grain, VHS, letterbox, colour adjust, chromatic aberration,
+            lens distortion, camera shake, ST map, plus blur, keying and corner pin.</li>
+          <li><b>Drag and drop</b> from the Effects panel, with a preview of where it lands.</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <h3><span></span>Titles and colour</h3>
+        <ul>
+          <li><b>Titles</b> with outline, shadow, gradient fill and a background box for lower thirds.</li>
+          <li><b>Animated in and out:</b> fade, slide up, zoom, wipe, typewriter, and letter-by-letter fade, slide and pop.</li>
+          <li><b>Colour</b> in a scene-linear OpenColorIO pipeline, with waveform and other scopes.</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <h3><span></span>Export</h3>
+        <ul>
+          <li><b>Presets:</b> YouTube 1080p and 4K, vertical 9:16 for Reels, TikTok and Shorts, square 1:1, ProRes master
+            and EXR image sequences for VFX.</li>
+          <li>A preview of the export, H.264, ProRes, DNxHD, EXR and more through FFmpeg and OpenImageIO.</li>
+          <li><b>OpenTimelineIO</b> to move edits to other apps.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="formats"><a href="https://github.com/capsuleutkarsh-design/klip/releases/tag/v0.2.0">What's new in 0.2.0</a></p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top: 0">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions</h2>
+    <p class="sub">Something else? <a href="https://github.com/capsuleutkarsh-design/klip/issues">Open an issue</a>
+      or write to <a href="mailto:capsuleutkarsh@gmail.com">capsuleutkarsh@gmail.com</a>.</p>
+
+    <details>
+      <summary>Windows warns me about the installer</summary>
+      <div class="a">
+        <p>KLIP's installer isn't code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Choose
+          <i>More info</i>, then <i>Run anyway</i>. To check the file, compare its SHA-256 with <code>SHA256SUMS.txt</code>
+          in the <a href="https://github.com/capsuleutkarsh-design/klip/releases/latest">release</a>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What do I need to run it?</summary>
+      <div class="a">
+        <p>Windows 10 or 11, 64-bit, and a graphics card with OpenGL 3.2 (any card from the last ten years). Everything
+          else, including FFmpeg and OpenColorIO, is in the installer.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is it really free?</summary>
+      <div class="a"><p>Yes. KLIP is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>:
+        use it, share it and change it. The full source code is at
+        <a href="https://github.com/capsuleutkarsh-design/klip">github.com/capsuleutkarsh-design/klip</a>.</p></div>
+    </details>
+
+    <details>
+      <summary>How is it related to Olive?</summary>
+      <div class="a"><p>KLIP started from Olive Video Editor and carries its own interface, effects, transitions, titles
+        and fixes. It's developed separately.</p></div>
+    </details>
+
+    <details>
+      <summary>Is it stable?</summary>
+      <div class="a"><p>KLIP is in beta. It recovers your work automatically, but save often and keep backups of
+        important projects.</p></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="who"><img src="assets/klip-96.png" alt="" width="22" height="22"><span>KLIP Video Editor · © 2026 Utkarsh Tripathi · GPL v3 · Based on Olive Video Editor</span></div>
+    <div class="links">
+      <a href="https://github.com/capsuleutkarsh-design/klip">GitHub</a>
+      <a href="https://github.com/capsuleutkarsh-design/klip/releases">Releases</a>
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence</a>
+      <a href="https://github.com/capsuleutkarsh-design/klip/issues">Report a problem</a>
+      <a href="../">More tools by Utkarsh</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
